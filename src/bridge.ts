@@ -1,7 +1,8 @@
 import express, { Request, Response, NextFunction } from 'express';
-import { Server, ServerResponse } from 'http';
+import { Server, ServerResponse, STATUS_CODES } from 'http';
 import timeout from 'connect-timeout';
 import cors from 'cors';
+import qs from 'qs';
 import { ILogger } from './types';
 import { IBridgeConfig } from './index';
 import { IOutboundProvider, IProviderReq } from './provider';
@@ -67,6 +68,11 @@ class CoronadoBridge {
     // 1. Create an express server for each port in the config
     ports.forEach((port: number) => {
       let app = express();
+      // Parse query strings exactly as Express 4.22 did (qs, "extended": a[b]=1 -> { a: { b: '1' } }).
+      // Express 5 defaults to "simple", and its "extended" drops arrayLimit back to 20.
+      app.set('query parser', (str: string) =>
+        qs.parse(str, { allowPrototypes: true, arrayLimit: 1000 })
+      );
       // Track responses so close() can end keep-alive connections after their
       // last response instead of waiting for the keep-alive timeout.
       app.use((req, res, next) => {
@@ -92,8 +98,10 @@ class CoronadoBridge {
       app.use(cors(this.corsOptions));
       // 2. Sets up a generic server route
       app.all(
-        // Takes all paths
-        '*',
+        // Takes all paths. A regular expression without capture groups, so the
+        // router does not decode the path itself; the handler below does it the
+        // way Express 4 did.
+        /.*/,
         // Times out per the Coronado Config or defaults to 30s
         timeout(this.requestTimeoutMs?.toString() || '30s'),
         // Defines our handler
@@ -108,6 +116,18 @@ class CoronadoBridge {
             next();
             return;
           }
+          // Express 4 decoded the whole matched path before splitting it into params,
+          // so an encoded slash (%2F) splits too. Express 5 decodes each segment, so
+          // rebuild params from the raw path the way Express 4 did.
+          let decodedPath: string;
+          try {
+            decodedPath = decodeURIComponent(req.path);
+          } catch (e) {
+            const err: any = new Error(`Failed to decode param '${req.path}'`);
+            err.status = err.statusCode = 400;
+            next(err);
+            return;
+          }
           this.logger?.info(
             `CoronadoBridge - request received on port:${port} -> passing message to outboundProvider`
           );
@@ -115,29 +135,20 @@ class CoronadoBridge {
           // Note: Query properties override body properties (example URL: /?exchange=test&topic=coolfactor1)
           let providerReq: IProviderReq = {
             method: req.method,
-            body: req.body,
+            // Express 4 set req.body to {} when there was no body to parse; Express 5 leaves it undefined
+            body: req.body === undefined ? {} : req.body,
             query: req.query,
             headers: req.headers,
             // params will be set below...
           };
-          if (req.params) {
-            // This is basically parsing out what comes in like this:
-            //   "params": {
-            //     "0": "/param1/param2/param3/param4"
-            //   }
-            // Into:
-            //   "params": [
-            //     "param1",
-            //     "param2",
-            //     "param3",
-            //     "param4"
-            //   ]
-            // @ts-ignore
-            const paramsArray = req.params['0'].split('/');
-            paramsArray.shift(); // The first item is always undefined so lets remove it.
-            // Now set it to our object
-            providerReq.params = paramsArray;
-          }
+          // This is basically parsing out what comes in like this:
+          //   "/param1/param2/param3/param4"
+          // Into:
+          //   ["param1", "param2", "param3", "param4"]
+          const paramsArray = decodedPath.split('/');
+          paramsArray.shift(); // The first item is always empty (leading slash) so lets remove it.
+          // Now set it to our object
+          providerReq.params = paramsArray;
           this.outboundProvider
             .handler(providerReq)
             .then((handlerResponse) => {
@@ -164,7 +175,7 @@ class CoronadoBridge {
                     res.header(key, handlerResponse.headers[key]);
                   });
                 }
-                res.status(handlerResponse.status).send(handlerResponse.body);
+                this.sendResponse(res, handlerResponse.status, handlerResponse.body);
               } else {
                 // it's not our ObjectResponse, so just default to a simple output
                 this.logger?.debug(
@@ -173,7 +184,7 @@ class CoronadoBridge {
                 this.logger?.info(
                   `CoronadoBridge - Check your HTTP CLIENT for the response!`
                 );
-                res.status(200).send(handlerResponse);
+                this.sendResponse(res, 200, handlerResponse);
               }
             })
             .catch((error) => {
@@ -185,7 +196,7 @@ class CoronadoBridge {
                 this.logger?.error(
                   `CoronadoBridge - handler error ${error.status} - ${error.message}`
                 );
-                res.status(error.status).send({
+                this.sendResponse(res, error.status, {
                   // Just send out the error object
                   error: {
                     status: error.status,
@@ -195,7 +206,7 @@ class CoronadoBridge {
                 });
               } else {
                 this.logger?.error(`CoronadoBridge - handler error ${error}`);
-                res.status(500).send({
+                this.sendResponse(res, 500, {
                   message: error,
                 });
               }
@@ -226,6 +237,25 @@ class CoronadoBridge {
 
     // Log
     this.logger?.info(`CoronadoBridge - setupExpress - setup complete`);
+  }
+
+  /**
+   * sendResponse
+   * Sends a provider result the way Express 4 did:
+   * - Express 4 res.status() only set statusCode, so an invalid status fails
+   *   when Node writes the response (ERR_HTTP_INVALID_STATUS_CODE).
+   *   Express 5 res.status() throws its own error first.
+   * - Express 4 res.send(number) used the number as the status code and sent
+   *   its status text. Express 5 sends the number as a JSON body.
+   **/
+  private sendResponse(res: Response, status: any, body: any) {
+    res.statusCode = status;
+    if (typeof body === 'number') {
+      if (!res.get('Content-Type')) res.type('txt');
+      res.statusCode = body;
+      body = STATUS_CODES[body];
+    }
+    res.send(body);
   }
 
   /**
