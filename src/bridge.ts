@@ -1,5 +1,5 @@
 import express, { Request, Response, NextFunction } from 'express';
-import { Server } from 'http';
+import { Server, ServerResponse } from 'http';
 import timeout from 'connect-timeout';
 import cors from 'cors';
 import { ILogger } from './types';
@@ -10,11 +10,27 @@ import util from 'util';
 import BridgeError from './bridge-error';
 import OutboundResponse from './outbound-response';
 
+// closeIdleConnections and closeAllConnections exist from Node 18.2
+type ClosableServer = Server & {
+  closeIdleConnections?: () => void;
+  closeAllConnections?: () => void;
+};
+
+export interface ICloseOptions {
+  // (Optional) Milliseconds to wait for in-flight requests before closing every
+  // remaining connection. By default close() waits for them to finish.
+  forceCloseAfterMs?: number;
+}
+
 class CoronadoBridge {
   private outboundProvider: IOutboundProvider;
   private config: IBridgeConfig;
   private logger?: ILogger;
-  private servers: Array<Server>;
+  private servers: Array<ClosableServer>;
+  // Set by close(); responses sent after that ask the client to close the connection
+  private closing: boolean = false;
+  // Responses not yet finished, so close() can mark them to end their connection
+  private activeResponses: Set<ServerResponse> = new Set();
   private corsOptions?: object;
   private requestTimeoutMs?: number;
 
@@ -51,6 +67,19 @@ class CoronadoBridge {
     // 1. Create an express server for each port in the config
     ports.forEach((port: number) => {
       let app = express();
+      // Track responses so close() can end keep-alive connections after their
+      // last response instead of waiting for the keep-alive timeout.
+      app.use((req, res, next) => {
+        if (this.closing) {
+          res.setHeader('Connection', 'close');
+        } else {
+          this.activeResponses.add(res);
+          const forget = () => this.activeResponses.delete(res);
+          res.on('finish', forget);
+          res.on('close', forget);
+        }
+        next();
+      });
       // Add body parsing middleware (the one used is determined by the
       // request content-type header.
       // Express Middleware are explained here: https://expressjs.com/en/4x/api.html#express.urlencoded
@@ -199,15 +228,53 @@ class CoronadoBridge {
     this.logger?.info(`CoronadoBridge - setupExpress - setup complete`);
   }
 
-  close(closedCb?: () => any) {
+  /**
+   * close
+   * Stops every server and calls closedCb once all of them are closed.
+   * In-flight requests are allowed to finish; their connections, and idle
+   * keep-alive connections, are then closed instead of waiting for the
+   * keep-alive timeout.
+   * @param closedCb - (Optional) called once every server is closed
+   * @param options - (Optional) ICloseOptions
+   * @returns - None
+   **/
+  close(closedCb?: () => any, options: ICloseOptions = {}) {
+    this.closing = true;
+    // In-flight requests: ask the client to drop the connection after the response
+    this.activeResponses.forEach((res) => {
+      if (!res.headersSent) res.setHeader('Connection', 'close');
+    });
+
     let remaining = this.servers.length;
+    if (remaining === 0) {
+      // Nothing to close (no ports): still let the caller continue
+      if (closedCb) process.nextTick(closedCb);
+      return;
+    }
+
+    let forceTimer: NodeJS.Timeout | undefined;
+    if (options.forceCloseAfterMs !== undefined) {
+      forceTimer = setTimeout(() => {
+        this.logger?.info(
+          `CoronadoBridge - Closing remaining connections after ${options.forceCloseAfterMs}ms`
+        );
+        this.servers.forEach((server) => server.closeAllConnections?.());
+      }, options.forceCloseAfterMs);
+      forceTimer.unref();
+    }
+
     this.servers.forEach((server, index) => {
       server.close(() => {
         this.logger?.info(`CoronadoBridge - Closed server ${index}`);
         // Call closedCb on the last one
         remaining--;
-        if (remaining === 0 && closedCb) closedCb();
+        if (remaining === 0) {
+          if (forceTimer) clearTimeout(forceTimer);
+          if (closedCb) closedCb();
+        }
       });
+      // Close keep-alive connections that are idle right now
+      server.closeIdleConnections?.();
     });
   }
 }
