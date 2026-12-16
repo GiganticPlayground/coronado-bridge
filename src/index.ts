@@ -1,4 +1,4 @@
-import CoronadoBridge from './bridge';
+import CoronadoBridge, { ICloseOptions } from './bridge';
 import { ILogger } from './types';
 import * as http from 'http';
 
@@ -46,4 +46,10 @@ export interface IBridgeConfig {
 
 export default CoronadoBridge;
 
-export { IOutboundProvider, IProviderReq, BridgeError, OutboundResponse };
+export {
+  IOutboundProvider,
+  IProviderReq,
+  BridgeError,
+  OutboundResponse,
+  ICloseOptions,
+};

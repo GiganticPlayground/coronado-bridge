@@ -1,0 +1,1539 @@
+{
+  "recordedWith": {
+    "express": "4.22.2"
+  },
+  "results": {
+    "root path": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          ""
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "two segments": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "a",
+          "b"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "trailing slash": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "a",
+          "b",
+          ""
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "double slash": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "a",
+          "",
+          "b"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "encoded space": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "a b",
+          "c"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "encoded slash": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "a",
+          "b"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "encoded unicode": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "café"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "malformed percent in path": {
+      "provider": null,
+      "status": 500,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "37",
+        "etag": "W/\"25-vWzRHHRTnkmp/wZXbeQX9TCqZNw\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "Failed to decode param '/bad%E0%A4%A'"
+    },
+    "dot segments": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "a",
+          ".",
+          "b",
+          "..",
+          "c"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "simple query": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "a": "1",
+          "b": "two"
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "nested query": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "a": {
+            "b": "1",
+            "c": {
+              "d": "2"
+            }
+          }
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "array query": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "arr": [
+            "1",
+            "2"
+          ]
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "repeated key": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "k": [
+            "1",
+            "2"
+          ]
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "flag and empty value": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "flag": "",
+          "empty": ""
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "dotted key": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "a.b": "1"
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "large array index": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "arr": [
+            "x"
+          ]
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "encoded query": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "msg": "hello world",
+          "plus": "a b"
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "malformed percent in query": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {
+          "a": "%ZZ"
+        },
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "empty query string": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "q"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "GET without body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST json object": {
+      "provider": {
+        "method": "POST",
+        "body": {
+          "a": 1,
+          "n": {
+            "b": [
+              1,
+              2
+            ]
+          }
+        },
+        "query": {},
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "23",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST json array": {
+      "provider": {
+        "method": "POST",
+        "body": [
+          1,
+          2
+        ],
+        "query": {},
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "5",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "array",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST json primitive": {
+      "provider": null,
+      "status": 500,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "43",
+        "etag": "W/\"2b-53sc6zAYXJ3EdJCzT8FEeNCMbQY\"",
+        "x-powered-by": "Express"
+      },
+      "body": "Unexpected token '5', \"5\" is not valid JSON"
+    },
+    "POST json with charset": {
+      "provider": {
+        "method": "POST",
+        "body": {
+          "a": "é"
+        },
+        "query": {},
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "10",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST malformed json": {
+      "provider": null,
+      "status": 500,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "28",
+        "etag": "W/\"1c-/+4/vtJmAQs2rb2gQ3HqZ1Gh9VE\"",
+        "x-powered-by": "Express"
+      },
+      "body": "Unexpected end of JSON input"
+    },
+    "POST json empty body": {
+      "provider": {
+        "method": "POST",
+        "body": {},
+        "query": {},
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "0",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST text/plain": {
+      "provider": {
+        "method": "POST",
+        "body": "hello",
+        "query": {},
+        "headers": {
+          "content-type": "text/plain",
+          "content-length": "5",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "string",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST without content-type": {
+      "provider": {
+        "method": "POST",
+        "body": {},
+        "query": {},
+        "headers": {
+          "content-length": "3",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST form-urlencoded": {
+      "provider": {
+        "method": "POST",
+        "body": {},
+        "query": {},
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded",
+          "content-length": "3",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST json over 100kb": {
+      "provider": null,
+      "status": 500,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "24",
+        "etag": "W/\"18-VbZg6ALT8pD7iyro5disTdXdi4w\"",
+        "x-powered-by": "Express"
+      },
+      "body": "request entity too large"
+    },
+    "PUT json": {
+      "provider": {
+        "method": "PUT",
+        "body": {
+          "put": true
+        },
+        "query": {},
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "12",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "DELETE": {
+      "provider": {
+        "method": "DELETE",
+        "body": {},
+        "query": {},
+        "headers": {
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "body",
+          "1"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "POST json with query and params": {
+      "provider": {
+        "method": "POST",
+        "body": {
+          "y": 3
+        },
+        "query": {
+          "x": "2"
+        },
+        "headers": {
+          "content-type": "application/json",
+          "content-length": "7",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "p",
+          "1"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "PATCH": {
+      "provider": null,
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "142",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot PATCH /x</pre>\n</body>\n</html>\n"
+    },
+    "HEAD": {
+      "provider": null,
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "141",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "OPTIONS preflight": {
+      "provider": null,
+      "status": 204,
+      "headers": {
+        "content-length": "0",
+        "x-powered-by": "Express",
+        "vary": "Access-Control-Request-Headers",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+        "access-control-allow-headers": "content-type"
+      },
+      "body": ""
+    },
+    "GET with origin": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "origin": "https://example.com",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "x"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    },
+    "OutboundResponse json with headers": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-json",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 201,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "19",
+        "etag": "W/\"13-HkZuJcHrr0z64Ksb+B5uhMj6AqE\"",
+        "x-powered-by": "Express",
+        "x-custom": "v",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true,\"n\":[1]}"
+    },
+    "OutboundResponse string body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-string",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5",
+        "etag": "W/\"5-qvTGHdzF6KLavt4PO0gs2a6pQ00\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "hello"
+    },
+    "OutboundResponse empty object": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-empty-object",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "2",
+        "etag": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{}"
+    },
+    "OutboundResponse 204": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-204",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 204,
+      "headers": {
+        "etag": "W/\"10-iE7in/+tnM3e/lfUEfxhgtTIdgI\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "OutboundResponse undefined status": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-undefined-status",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 500,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "51",
+        "etag": "W/\"7-n4nHQM60bXQYySSnisV5QdXpZSA\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"message\":{\"code\":\"ERR_HTTP_INVALID_STATUS_CODE\"}}"
+    },
+    "OutboundResponse invalid status": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-invalid-status",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 500,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "51",
+        "etag": "W/\"7-n4nHQM60bXQYySSnisV5QdXpZSA\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"message\":{\"code\":\"ERR_HTTP_INVALID_STATUS_CODE\"}}"
+    },
+    "OutboundResponse null body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-null-body",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-length": "0",
+        "etag": "W/\"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "OutboundResponse undefined body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-undefined-body",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-length": "0",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "OutboundResponse number body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-number-body",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "content-length": "51",
+        "etag": "W/\"33-Oz03ZjaajCY2cKSZKZfNjY832eY\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"message\":{\"code\":\"ERR_HTTP_INVALID_STATUS_CODE\"}}"
+    },
+    "OutboundResponse boolean body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-boolean-body",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "4",
+        "etag": "W/\"4-X/5TO4MPCKAyY0ipFgr6/IraRNs\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "true"
+    },
+    "OutboundResponse array body": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-array-body",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "7",
+        "etag": "W/\"7-xWaw9IEGABEMIdm6VT+Z3wE94/s\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "[1,\"a\"]"
+    },
+    "OutboundResponse content-type header": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-content-type",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "content-length": "7",
+        "etag": "W/\"7-n4nHQM60bXQYySSnisV5QdXpZSA\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"a\":1}"
+    },
+    "plain object result": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "plain-object",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "14",
+        "etag": "W/\"e-1hfSFuir7Q+5V2vlx5O9EHapBbo\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"plain\":true}"
+    },
+    "plain string result": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "plain-string",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5",
+        "etag": "W/\"5-aMRuhNdtLn5oblFYv1mJCavU5Fs\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "plain"
+    },
+    "undefined result": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "plain-undefined",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-length": "0",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "BridgeError": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "bridge-error",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "60",
+        "etag": "W/\"3c-YTMhTuxaC55ZFLMsxgq2s+jLGxY\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"error\":{\"status\":403,\"message\":\"nope\",\"name\":\"Forbidden\"}}"
+    },
+    "Error": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "error",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 500,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "14",
+        "etag": "W/\"e-WzibJtRR8IBMD+72ymDOMG90dCQ\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"message\":{}}"
+    },
+    "string rejection": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "reject-string",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 500,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "17",
+        "etag": "W/\"11-YSscDe20cpXcXmPl5IHV9eR1Yqk\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"message\":\"bad\"}"
+    },
+    "timeout": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "slow",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 408,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "16",
+        "etag": "W/\"10-LT3gLeGZIPR4z5cnNLMXmWZ3CGQ\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "Response timeout"
+    },
+    "conditional GET on a 201": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "x-test-mode": "outbound-json",
+          "if-none-match": "*",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 304,
+      "headers": {
+        "etag": "W/\"13-HkZuJcHrr0z64Ksb+B5uhMj6AqE\"",
+        "x-powered-by": "Express",
+        "x-custom": "v",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "conditional GET matching etag": {
+      "provider": {
+        "method": "GET",
+        "body": {},
+        "query": {},
+        "headers": {
+          "if-none-match": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 304,
+      "headers": {
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": ""
+    },
+    "conditional POST matching etag": {
+      "provider": {
+        "method": "POST",
+        "body": {},
+        "query": {},
+        "headers": {
+          "content-type": "application/json",
+          "if-none-match": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+          "content-length": "2",
+          "host": "localhost:3020",
+          "connection": "close"
+        },
+        "params": [
+          "r"
+        ],
+        "bodyType": "object",
+        "queryType": "object",
+        "queryPrototype": "Object"
+      },
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "11",
+        "etag": "W/\"b-Ai2R8hgEarLmHKwesT1qcY913ys\"",
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*"
+      },
+      "body": "{\"ok\":true}"
+    }
+  }
+}

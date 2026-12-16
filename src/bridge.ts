@@ -1,7 +1,8 @@
 import express, { Request, Response, NextFunction } from 'express';
-import { Server } from 'http';
+import { Server, ServerResponse, STATUS_CODES } from 'http';
 import timeout from 'connect-timeout';
 import cors from 'cors';
+import qs from 'qs';
 import { ILogger } from './types';
 import { IBridgeConfig } from './index';
 import { IOutboundProvider, IProviderReq } from './provider';
@@ -10,11 +11,27 @@ import util from 'util';
 import BridgeError from './bridge-error';
 import OutboundResponse from './outbound-response';
 
+// closeIdleConnections and closeAllConnections exist from Node 18.2
+type ClosableServer = Server & {
+  closeIdleConnections?: () => void;
+  closeAllConnections?: () => void;
+};
+
+export interface ICloseOptions {
+  // (Optional) Milliseconds to wait for in-flight requests before closing every
+  // remaining connection. By default close() waits for them to finish.
+  forceCloseAfterMs?: number;
+}
+
 class CoronadoBridge {
   private outboundProvider: IOutboundProvider;
   private config: IBridgeConfig;
   private logger?: ILogger;
-  private servers: Array<Server>;
+  private servers: Array<ClosableServer>;
+  // Set by close(); responses sent after that ask the client to close the connection
+  private closing: boolean = false;
+  // Responses not yet finished, so close() can mark them to end their connection
+  private activeResponses: Set<ServerResponse> = new Set();
   private corsOptions?: object;
   private requestTimeoutMs?: number;
 
@@ -51,6 +68,24 @@ class CoronadoBridge {
     // 1. Create an express server for each port in the config
     ports.forEach((port: number) => {
       let app = express();
+      // Parse query strings exactly as Express 4.22 did (qs, "extended": a[b]=1 -> { a: { b: '1' } }).
+      // Express 5 defaults to "simple", and its "extended" drops arrayLimit back to 20.
+      app.set('query parser', (str: string) =>
+        qs.parse(str, { allowPrototypes: true, arrayLimit: 1000 })
+      );
+      // Track responses so close() can end keep-alive connections after their
+      // last response instead of waiting for the keep-alive timeout.
+      app.use((req, res, next) => {
+        if (this.closing) {
+          res.setHeader('Connection', 'close');
+        } else {
+          this.activeResponses.add(res);
+          const forget = () => this.activeResponses.delete(res);
+          res.on('finish', forget);
+          res.on('close', forget);
+        }
+        next();
+      });
       // Add body parsing middleware (the one used is determined by the
       // request content-type header.
       // Express Middleware are explained here: https://expressjs.com/en/4x/api.html#express.urlencoded
@@ -63,8 +98,10 @@ class CoronadoBridge {
       app.use(cors(this.corsOptions));
       // 2. Sets up a generic server route
       app.all(
-        // Takes all paths
-        '*',
+        // Takes all paths. A regular expression without capture groups, so the
+        // router does not decode the path itself; the handler below does it the
+        // way Express 4 did.
+        /.*/,
         // Times out per the Coronado Config or defaults to 30s
         timeout(this.requestTimeoutMs?.toString() || '30s'),
         // Defines our handler
@@ -79,6 +116,18 @@ class CoronadoBridge {
             next();
             return;
           }
+          // Express 4 decoded the whole matched path before splitting it into params,
+          // so an encoded slash (%2F) splits too. Express 5 decodes each segment, so
+          // rebuild params from the raw path the way Express 4 did.
+          let decodedPath: string;
+          try {
+            decodedPath = decodeURIComponent(req.path);
+          } catch (e) {
+            const err: any = new Error(`Failed to decode param '${req.path}'`);
+            err.status = err.statusCode = 400;
+            next(err);
+            return;
+          }
           this.logger?.info(
             `CoronadoBridge - request received on port:${port} -> passing message to outboundProvider`
           );
@@ -86,29 +135,20 @@ class CoronadoBridge {
           // Note: Query properties override body properties (example URL: /?exchange=test&topic=coolfactor1)
           let providerReq: IProviderReq = {
             method: req.method,
-            body: req.body,
+            // Express 4 set req.body to {} when there was no body to parse; Express 5 leaves it undefined
+            body: req.body === undefined ? {} : req.body,
             query: req.query,
             headers: req.headers,
             // params will be set below...
           };
-          if (req.params) {
-            // This is basically parsing out what comes in like this:
-            //   "params": {
-            //     "0": "/param1/param2/param3/param4"
-            //   }
-            // Into:
-            //   "params": [
-            //     "param1",
-            //     "param2",
-            //     "param3",
-            //     "param4"
-            //   ]
-            // @ts-ignore
-            const paramsArray = req.params['0'].split('/');
-            paramsArray.shift(); // The first item is always undefined so lets remove it.
-            // Now set it to our object
-            providerReq.params = paramsArray;
-          }
+          // This is basically parsing out what comes in like this:
+          //   "/param1/param2/param3/param4"
+          // Into:
+          //   ["param1", "param2", "param3", "param4"]
+          const paramsArray = decodedPath.split('/');
+          paramsArray.shift(); // The first item is always empty (leading slash) so lets remove it.
+          // Now set it to our object
+          providerReq.params = paramsArray;
           this.outboundProvider
             .handler(providerReq)
             .then((handlerResponse) => {
@@ -135,7 +175,7 @@ class CoronadoBridge {
                     res.header(key, handlerResponse.headers[key]);
                   });
                 }
-                res.status(handlerResponse.status).send(handlerResponse.body);
+                this.sendResponse(res, handlerResponse.status, handlerResponse.body);
               } else {
                 // it's not our ObjectResponse, so just default to a simple output
                 this.logger?.debug(
@@ -144,7 +184,7 @@ class CoronadoBridge {
                 this.logger?.info(
                   `CoronadoBridge - Check your HTTP CLIENT for the response!`
                 );
-                res.status(200).send(handlerResponse);
+                this.sendResponse(res, 200, handlerResponse);
               }
             })
             .catch((error) => {
@@ -156,7 +196,7 @@ class CoronadoBridge {
                 this.logger?.error(
                   `CoronadoBridge - handler error ${error.status} - ${error.message}`
                 );
-                res.status(error.status).send({
+                this.sendResponse(res, error.status, {
                   // Just send out the error object
                   error: {
                     status: error.status,
@@ -166,7 +206,7 @@ class CoronadoBridge {
                 });
               } else {
                 this.logger?.error(`CoronadoBridge - handler error ${error}`);
-                res.status(500).send({
+                this.sendResponse(res, 500, {
                   message: error,
                 });
               }
@@ -199,15 +239,72 @@ class CoronadoBridge {
     this.logger?.info(`CoronadoBridge - setupExpress - setup complete`);
   }
 
-  close(closedCb?: () => any) {
+  /**
+   * sendResponse
+   * Sends a provider result the way Express 4 did:
+   * - Express 4 res.status() only set statusCode, so an invalid status fails
+   *   when Node writes the response (ERR_HTTP_INVALID_STATUS_CODE).
+   *   Express 5 res.status() throws its own error first.
+   * - Express 4 res.send(number) used the number as the status code and sent
+   *   its status text. Express 5 sends the number as a JSON body.
+   **/
+  private sendResponse(res: Response, status: any, body: any) {
+    res.statusCode = status;
+    if (typeof body === 'number') {
+      if (!res.get('Content-Type')) res.type('txt');
+      res.statusCode = body;
+      body = STATUS_CODES[body];
+    }
+    res.send(body);
+  }
+
+  /**
+   * close
+   * Stops every server and calls closedCb once all of them are closed.
+   * In-flight requests are allowed to finish; their connections, and idle
+   * keep-alive connections, are then closed instead of waiting for the
+   * keep-alive timeout.
+   * @param closedCb - (Optional) called once every server is closed
+   * @param options - (Optional) ICloseOptions
+   * @returns - None
+   **/
+  close(closedCb?: () => any, options: ICloseOptions = {}) {
+    this.closing = true;
+    // In-flight requests: ask the client to drop the connection after the response
+    this.activeResponses.forEach((res) => {
+      if (!res.headersSent) res.setHeader('Connection', 'close');
+    });
+
     let remaining = this.servers.length;
+    if (remaining === 0) {
+      // Nothing to close (no ports): still let the caller continue
+      if (closedCb) process.nextTick(closedCb);
+      return;
+    }
+
+    let forceTimer: NodeJS.Timeout | undefined;
+    if (options.forceCloseAfterMs !== undefined) {
+      forceTimer = setTimeout(() => {
+        this.logger?.info(
+          `CoronadoBridge - Closing remaining connections after ${options.forceCloseAfterMs}ms`
+        );
+        this.servers.forEach((server) => server.closeAllConnections?.());
+      }, options.forceCloseAfterMs);
+      forceTimer.unref();
+    }
+
     this.servers.forEach((server, index) => {
       server.close(() => {
         this.logger?.info(`CoronadoBridge - Closed server ${index}`);
         // Call closedCb on the last one
         remaining--;
-        if (remaining === 0 && closedCb) closedCb();
+        if (remaining === 0) {
+          if (forceTimer) clearTimeout(forceTimer);
+          if (closedCb) closedCb();
+        }
       });
+      // Close keep-alive connections that are idle right now
+      server.closeIdleConnections?.();
     });
   }
 }
